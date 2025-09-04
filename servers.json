@@ -1,5 +1,6 @@
 [
-  { "name": "GrowForest", "url": "https://growforest.example.com", "port": 17091 },
-  { "name": "GrowTown", "url": "https://growtown.example.com", "port": 17092 },
-  { "name": "GrowWorld", "url": "https://growworld.example.com", "port": 17093 }
+  { "name": "ICEPS", "url": "dralogurl.vercel.app", "port": 17092 },
+  { "name": "GATHERPS", "url": "dralogurl.vercel.app", "port": 17093 },
+  { "name": "GrowWorld", "url": "dralogurl.vercel.app", "port": 17094 }
 ]
+
