@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login GTPS</title>
+  <style>
+    body {
+      background: #f0f4f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+    }
+    .login-box {
+      background: #003366;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      color: white;
+      width: 320px;
+    }
+    .login-box h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .login-box select,
+    .login-box input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 5px;
+      border: none;
+    }
+    .login-box button {
+      width: 48%;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      margin-top: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .login-box .register {
+      background: #00bcd4;
+      color: white;
+    }
+    .login-box .login {
+      background: #4caf50;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h2>Login</h2>
+    <label>Select Server</label>
+    <select id="server"></select>
+
+    <label>GrowID</label>
+    <input type="text" id="growid" placeholder="Enter Your Growid">
+
+    <label>Password</label>
+    <input type="password" id="password" placeholder="Enter Your Password">
+
+    <div style="display:flex; justify-content:space-between;">
+      <button class="register" onclick="alert('Register belum diatur!')">Register</button>
+      <button class="login" onclick="login()">Login</button>
+    </div>
+  </div>
+
+  <script>
+    let servers = [];
+
+    // Load daftar server dari servers.json
+    fetch("servers.json")
+      .then(response => response.json())
+      .then(data => {
+        servers = data;
+        const select = document.getElementById("server");
+        servers.forEach((server, index) => {
+          const option = document.createElement("option");
+          option.value = index; // simpan index biar gampang ambil data
+          option.textContent = ${server.name} (Port ${server.port});
+          select.appendChild(option);
+        });
+      })
+      .catch(err => {
+        console.error("Gagal load servers.json", err);
+      });
+
+    function login() {
+      const serverIndex = document.getElementById("server").value;
+      const growid = document.getElementById("growid").value;
+      const password = document.getElementById("password").value;
+
+      if (!growid || !password) {
+        alert("GrowID dan Password harus diisi!");
+        return;
+      }
+
+      const server = servers[serverIndex];
+      if (!server) {
+        alert("Pilih server terlebih dahulu!");
+        return;
+      }
+
+      // Gabung URL + Port
+      const targetUrl = server.url + ":" + server.port;
+
+      // Redirect ke server yang dipilih
+      window.location.href = targetUrl + "/login?user=" + encodeURIComponent(growid) + "&pass=" + encodeURIComponent(password);
+    }
+  </script>
+</body>
+</html>
